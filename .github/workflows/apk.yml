@@ -13,9 +13,10 @@ jobs:
           python-version: "3.11"
       - name: Instalar dependencias
         run: |
-          sudo apt-get update
-          sudo apt-get install -y zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev
-          pip install --upgrade pip buildozer "cython<3"
+            sudo apt-get update
+            sudo apt-get install -y zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev
+            pip install --upgrade pip buildozer "cython<3"
+            yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
       - name: Gerar APK
         run: |
           cat << 'EOF' > buildozer.spec
@@ -32,7 +33,7 @@ jobs:
           android.archs = arm64-v8a
           android.api = 34
           android.minapi = 24
-          android.build_tools = 34.0.0
+          android.sdk_path = ${ANDROID_SDK_ROOT}
           android.accept_sdk_license = True
 
           [buildozer]
@@ -45,3 +46,4 @@ jobs:
         with:
           name: dessijson-apk
           path: bin/*.apk
+
