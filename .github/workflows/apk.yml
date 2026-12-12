@@ -15,7 +15,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev
-          pip install --upgrade pip buildozer cython
+          pip install --upgrade pip buildozer "cython<3"
       - name: Gerar APK
         run: |
           cat << 'EOF' > buildozer.spec
@@ -32,6 +32,7 @@ jobs:
           android.archs = arm64-v8a
           android.api = 34
           android.minapi = 24
+          android.build_tools = 34.0.0
           android.accept_sdk_license = True
 
           [buildozer]
@@ -44,4 +45,3 @@ jobs:
         with:
           name: dessijson-apk
           path: bin/*.apk
-
