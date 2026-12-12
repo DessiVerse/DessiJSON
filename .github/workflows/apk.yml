@@ -38,6 +38,9 @@ jobs:
           log_level = 2
           warn_on_root = 0
           EOF
+          yes | buildozer android debug || true
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "build-tools;34.0.0"
           yes | buildozer android debug
       - name: Enviar APK
         uses: actions/upload-artifact@v4
