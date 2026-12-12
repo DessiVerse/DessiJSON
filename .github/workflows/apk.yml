@@ -5,15 +5,21 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - uses: ArtemSBulgakov/buildozer-action@v1
-        id: buildozer
+      - uses: actions/setup-python@v5
         with:
-          buildozer_version: stable
-          repository_root: .
-      - uses: actions/upload-artifact@v4
+          python-version: "3.11"
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev patch
+          pip install --upgrade pip buildozer "cython<3"
+      - name: Gerar APK
+        run: yes | buildozer android debug
+      - name: Enviar APK
+        uses: actions/upload-artifact@v4
         with:
           name: dessijson-apk
-          path: ${{ steps.buildozer.outputs.filename }}
+          path: bin/*.apk
